@@ -171,12 +171,12 @@ final class Libre2Gen2Tests: XCTestCase {
     }
 
     func testUsesUserEnteredFallbackCredentialURL() async throws {
-        // throw XCTSkip("Temporarily skipped because the vilenarios.com fallback endpoint is unavailable.")
+        throw XCTSkip("Temporarily skipped because the vilenarios.com fallback endpoint is unavailable.")
 
         let suite = "test.libre2gen2.fallback." + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let address = "https://ardrive.net/N_77okRUfcI3lHxWJ0B3Zu1f5HMXTdIyl4TlvQ27xD8"
+        let address = "https://vilenarios.com/N_77okRUfcI3lHxWJ0B3Zu1f5HMXTdIyl4TlvQ27xD8"
         defaults.set(address + "#private-fragment", forKey: LibreCredentialFamily.libre2Gen2.fallbackURLKey)
 
         do {
